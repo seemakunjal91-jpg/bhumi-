@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary, My Love! ✨</title>
+    
+    <style>
+        :root {
+            --primary-color: #ff69b4; /* Hot Pink */
+            --secondary-color: #ffe0e6; /* Very Light Pink */
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; /* Modern, clean font */
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* For the background hearts */
+        }
+        
+        /* Main Anniversary Card Style */
+        .anniversary-card {
+            background-color: #ffffff;
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10; 
+            transition: all 0.5s ease;
+            opacity: 0; /* Initially hidden for JavaScript reveal */
+            transform: scale(0.9); /* Start slightly smaller for transition */
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.8em;
+            margin-bottom: 5px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .date-text {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .message-box {
+            font-size: 1.3em;
+            line-height: 1.7;
+            color: var(--text-color);
+            margin-top: 20px;
+        }
+
+        /* JavaScript Reveal Class */
+        .show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- Background Heart Animation --- */
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hearts span {
+            position: absolute;
+            bottom: -150px;
+            background-color: rgba(255, 105, 180, 0.6); /* Semi-transparent hearts */
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            transform: rotate(-45deg); /* Make it look like a heart */
+            animation: float 15s linear infinite;
+        }
+        
+        .hearts span:before,
+        .hearts span:after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 105, 180, 0.6);
+            border-radius: 50%;
+        }
+
+        .hearts span:before {
+            top: -15px;
+            left: 0;
+        }
+
+        .hearts span:after {
+            left: 15px;
+            top: 0;
+        }
+
+        /* Animation Keyframes */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(-45deg); opacity: 0; }
+        }
+        
+        /* Setting unique styles for different hearts */
+        .hearts span:nth-child(1) { left: 10%; animation-duration: 12s; width: 40px; height: 40px; opacity: 0.8; }
+        .hearts span:nth-child(2) { left: 20%; animation-duration: 15s; animation-delay: 2s; }
+        .hearts span:nth-child(3) { left: 40%; animation-duration: 10s; width: 25px; height: 25px; opacity: 0.7; }
+        .hearts span:nth-child(4) { left: 60%; animation-duration: 18s; animation-delay: 4s; }
+        .hearts span:nth-child(5) { left: 80%; animation-duration: 14s; width: 35px; height: 35px; opacity: 0.9; }
+        .hearts span:nth-child(6) { left: 90%; animation-duration: 16s; animation-delay: 1s; }
+    </style>
+</head>
+<body>
+    
+    <div class="hearts">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div id="anniversaryCard" class="anniversary-card">
+        
+        <h1>Happy Anniversary!</h1>
+        
+        
+                🌹 
+Happy 4 years of togetherness❤️Every day with you is very special🌹
+These four years have shown me what true love, patience, and happiness mean.☺️ I’m so grateful for you.
+We’ve grown together, loved deeply, and shared countless moments.  You make life so much brighter❣️
+After 4 years, you still give me butterflies🫂
+            </p>
+            <img src="https://media1.tenor.com/m/ib_MKAGgSQ0AAAAd/bubu-dudu-kisses.gif"height=100>
+            <br>
+            <p>May our love continue to grow stronger with every passing year💖
+May our journey ahead be filled with new adventures, shared dreams, and unshakable love 💕 
+As we step into another year together, may our bond be blessed with strength🥰
+Forever blessed to have you💋</p>
+        </div>
+    </div>
+    
+    <script>
+        function revealMessage() {
+            // Get the card element
+            const card = document.getElementById('anniversaryCard');
+            
+            // Add the 'show' class after a delay (e.g., 3 seconds = 3000 milliseconds)
+            // This delay builds anticipation before the message appears.
+            setTimeout(() => {
+                card.classList.add('show');
+            }, 3000); 
+        }
+
+        // Run the function when the page loads
+        window.onload = revealMessage;
+    </script>
+</body>
+</html>
